@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} | Job Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark sticky-top bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/home">JobLine</a>
+        <div class="collapse navbar-collapse justify-content-center">
+          <ul class="navbar-nav d-flex gap-4">
+            <li class="nav-item">
+              <a class="nav-link active" href="/home">Find Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('find_talent') }}"
+                >Find Talent</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Upload Job</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="bi bi-bell text-white me-3"></i>
+          <span class="text-white me-3 small">{{ session['email'] }}</span>
+          <a
+            href="/logout"
+            class="btn btn-outline-light btn-sm rounded-pill px-3"
+            >Logout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+
+    <!-- Hero / Job Header -->
+    <header class="bg-light py-5">
+        <div class="container">
+            <h1 class="display-5 fw-bold">{{ job.title }}</h1>
+            <p class="text-muted mb-0">{{ job.company or "Company Name" }}</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        <div class="row">
+            <!-- Job Details -->
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm p-4">
+                    <h4 class="fw-bold mb-3">Job Description</h4>
+                    <p class="text-muted">{{ job.description }}</p>
+
+                    <h5 class="fw-bold mt-4 mb-2">Job Information</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Job Type:</strong> 
+                            <span>{{ job.type or "Full-time" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Experience Level:</strong> 
+                            <span>{{ job.level or "Junior" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Environment:</strong> 
+                            <span>{{ job.environment or "Office" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Skills Required:</strong> 
+                            <span>
+                                {% if job.talent_math %}Math, {% endif %}
+                                {% if job.talent_art %}Art, {% endif %}
+                                {% if job.talent_hand %}Handy, {% endif %}
+                                {% if job.talent_writing %}Writing, {% endif %}
+                                {% if job.talent_empathy %}Empathy, {% endif %}
+                                {% if job.talent_speaking %}Speaking, {% endif %}
+                                {% if job.talent_communication %}Communication, {% endif %}
+                                {% if job.talent_tech %}Technical{% endif %}
+                            </span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('home') }}" class="btn btn-primary rounded-pill me-2"><i class="bi bi-arrow-left me-1"></i> Back to Jobs</a>
+                        <a href="#" class="btn btn-success rounded-pill"><i class="bi bi-envelope me-1"></i> Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar / Company Info -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm p-4 text-center">
+                    <div class="mb-3">
+                        <div class="company-logo bg-primary-subtle text-primary mx-auto mb-3" style="width:80px; height:80px; display:flex; align-items:center; justify-content:center; font-size:2rem; border-radius:50%;">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h5 class="fw-bold">{{ job.company or "Company Name" }}</h5>
+                        <p class="text-muted mb-0">{{ job.location or "City, Country" }}</p>
+                    </div>
+
+                    <hr>
+
+                    <h6 class="fw-bold">Quick Facts</h6>
+                    <ul class="list-group list-group-flush text-start">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Posted:</span> <span>{{ job.posted_date or "12 days ago" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Applicants:</span> <span>{{ job.applicants or "25" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Level:</span> <span>{{ job.level or "Junior" }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Type:</span> <span>{{ job.type or "Full-time" }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section d-flex align-items-center justify-content-center" style="height: 45vh; background: linear-gradient(135deg, #33333d, #8e8f9b);">
+    <div class="text-center text-white px-4">
+        <h1 class="fw-bold display-5 mb-3">Universal Career Expert</h1>
+        <p class="lead mb-4">Analyze your profile to discover your ideal career path.</p>
+        <button class="btn btn-light btn-lg rounded-pill shadow-lg px-5 py-3" data-bs-toggle="modal" data-bs-target="#expertFilterModal">
+            <i class="bi bi-stars me-2"></i> Start Analysis
+        </button>
+    </div>
+</div>
+
+<!-- Optional Small Feature Section -->
+<div class="container mt-5 text-center">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-lightbulb-fill text-warning fs-1 mb-3"></i>
+                <h5 class="fw-bold mb-2">Discover Your Talents</h5>
+                <p class="text-muted">Identify your natural skills and strengths.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-person-badge-fill text-primary fs-1 mb-3"></i>
+                <h5 class="fw-bold mb-2">Match with Careers</h5>
+                <p class="text-muted">Find the careers that best fit your profile and experience.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <i class="bi bi-graph-up-arrow text-success fs-1 mb-3"></i>
+                <h5 class="fw-bold mb-2">Grow Your Path</h5>
+                <p class="text-muted">Get recommendations and actionable insights for your career journey.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include your Expert System Modal here (use the improved modal we designed before) -->
+
+
+<style>
+.hero-section h1 {
+    font-size: 3rem;
+}
+.hero-section p {
+    font-size: 1.25rem;
+}
+.btn-light:hover {
+    background-color: #f3f4f6;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+</style>
+
+
+<div class="modal fade" id="expertFilterModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+       <form method="POST" action="{{ url_for('expert_match') }}"
+ class="modal-content rounded-4 border-0 shadow-lg">
+            
+            <div class="modal-header border-bottom px-4 pt-4">
+                <h5 class="fw-bold"><i class="bi bi-database-fill-gear me-2 text-primary"></i>Expert System: Fact Input</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body p-0 d-flex" style="min-height:500px;">
+                <div class="bg-light border-end" style="min-width:300px;">
+                    <div class="list-group list-group-flush pt-2">
+                        <button type="button" class="list-group-item list-group-item-action active py-3 border-0" onclick="showTab('profile-tab', this)">
+                            <i class="bi bi-person-circle me-2"></i> 1. Basic Profile
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action py-3 border-0" onclick="showTab('aptitude-tab', this)">
+                            <i class="bi bi-lightbulb-fill me-2 text-warning"></i> 2. Natural Talents
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action py-3 border-0" onclick="showTab('workstyle-tab', this)">
+                            <i class="bi bi-hammer me-2 text-secondary"></i> 3. Work Style
+                        </button>
+                        <button type="button" class="list-group-item list-group-item-action py-3 border-0" onclick="showTab('env-tab', this)">
+                            <i class="bi bi-geo-alt-fill me-2 text-danger"></i> 4. Environment Fact
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-4 flex-grow-1 overflow-auto" style="max-height: 600px;">
+                    
+                    <div id="profile-tab" class="fact-section">
+                        <h6 class="fw-bold mb-4">Core Background </h6>
+                        
+                        <div class="mb-3">
+                            <label class="small text-muted mb-3 d-block"><i class="bi bi-book me-1"></i> Education Level</label>
+                            <select name="education" class="form-select rounded-pill mb-5">
+                                <option value="High School">High School / Vocational</option>
+                                <option value="Bachelor">Bachelor's Degree</option>
+                                <option value="Master">Master's or Higher</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted mb-3 d-block"><i class="bi bi-translate me-1"></i> Language Proficiency</label>
+                            <select name="language" class="form-select rounded-pill  mb-5">
+                                <option value="Basic">Basic (Daily conversation)</option>
+                                <option value="Professional">Professional (Working proficiency)</option>
+                                <option value="Native">Native / Bilingual (Expert fluency)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted mb-3 d-block"><i class="bi bi-clock-history me-1"></i> Years of Experience</label>
+                            <select name="experience" class="form-select rounded-pill mb-5">
+                                <option value="Entry">Entry Level (0-1 year)</option>
+                                <option value="Junior">Junior (-4 years)</option>
+                                <option value="Senior">Senior (5+ years)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="aptitude-tab" class="fact-section d-none">
+                        <h6 class="fw-bold mb-3">Natural Gift </h6>
+                        <div class="row g-2 ">
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_math" id="t1" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t1">🔢 Numbers & Logic</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_art" id="t2" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t2">🎨 Creative Arts</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_hand" id="t3" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t3">🛠️ Working with Hands</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_writing" id="t4" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t4">✍️ Verbal/Writing</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_empathy" id="t5" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t5">❤️ Empathy & Caring</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_speaking" id="t6" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t6">📢 Public Speaking</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_tech" id="t7" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t7">💻 Technology</label>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <input type="checkbox" class="btn-check" name="talent_communication" id="t8" value="Yes">
+                                <label class="btn btn-outline-primary rounded-pill w-100 text-start" for="t8">💬 Communication</label>
+                            </div>
+                        </div>      
+                    </div>
+
+                    <div id="workstyle-tab" class="fact-section d-none">
+                        <h6 class="fw-bold mb-3">Operating Facts</h6>
+                        <label class="small text-muted mb-2">Preferred Task Type:</label>
+                        <div class="form-check card p-3 mb-2 border-0 bg-light shadow-sm">
+                            <input class="form-check-input" type="radio" name="work_method" id="m1" value="Physical" checked>
+                            <label class="form-check-label" for="m1">🏃 <b>Active:</b> movement, action, not setting all day.</label>
+                        </div>
+                        <div class="form-check card p-3 border-0 bg-light shadow-sm">
+                            <input class="form-check-input" type="radio" name="work_method" id="m2" value="Mental">
+                            <label class="form-check-label" for="m2">🧠 <b>Analytical:</b> Thinking deeply, solving problems, or analyzing data.</label>
+                        </div>
+                        <div class="form-check card p-3 border-0 bg-light shadow-sm">
+                            <input class="form-check-input" type="radio" name="work_method" id="m3" value="Creative">
+                            <label class="form-check-label" for="m3">🎨 <b>Creative:</b> Designing, creating, imagining new ideas.</label>
+                        </div>
+                        <div class="form-check card p-3 border-0 bg-light shadow-sm">
+                            <input class="form-check-input" type="radio" name="work_method" id="m4" value="Independent">
+                            <label class="form-check-label" for="m4">🧑‍💻 <b>Independent:</b> Working alone, focusing quietly, making your own decisions.</label>
+                        </div>
+                        <div class="form-check card p-3 border-0 bg-light shadow-sm">
+                            <input class="form-check-input" type="radio" name="work_method" id="m5" value="Teamwork">
+                            <label class="form-check-label" for="m5">👥 <b>Teamwork:</b> Collaborating with others, leading groups, or managing teams.</label>
+                        </div>
+                    </div>
+
+                    <div id="env-tab" class="fact-section d-none">
+                        <h6 class="fw-bold mb-3">Where do you perform best?</h6>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e1" value="Office" checked>
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e1">
+                                    <i class="bi bi-building d-block mb-1 fs-4"></i>
+                                    <b>Corporate Office</b><br><span class="small opacity-75">Structured & Professional</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e2" value="Remote">
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e2">
+                                    <i class="bi bi-house-door d-block mb-1 fs-4"></i>
+                                    <b>Remote / Home</b><br><span class="small opacity-75">Flexible & Independent</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e3" value="Healthcare">
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e3">
+                                    <i class="bi bi-hospital d-block mb-1 fs-4"></i>
+                                    <b>Healthcare Setting</b><br><span class="small opacity-75">Clinical & Fast-paced</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e4" value="Industrial">
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e4">
+                                    <i class="bi bi-tools d-block mb-1 fs-4"></i>
+                                    <b>Industrial / Plant</b><br><span class="small opacity-75">Hands-on & Physical</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e5" value="Creative">
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e5">
+                                    <i class="bi bi-palette d-block mb-1 fs-4"></i>
+                                    <b>Creative Studio</b><br><span class="small opacity-75">Artistic & Free-flowing</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="environment" id="e6" value="Service">
+                                <label class="btn btn-outline-dark rounded-4 w-100 p-3 text-start" for="e6">
+                                    <i class="bi bi-shop d-block mb-1 fs-4"></i>
+                                    <b>Service / Retail</b><br><span class="small opacity-75">Social & Customer Facing</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer border-top bg-light px-4 py-3">
+                <button type="button" class="btn btn-link text-muted me-auto" data-bs-dismiss="modal">Cancel Analysis</button>
+                <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow">
+                    Generate My Diagnosis
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function showTab(tabId, element) {
+    document.querySelectorAll('.fact-section').forEach(s => s.classList.add('d-none'));
+    document.querySelectorAll('.list-group-item').forEach(i => i.classList.remove('active'));
+    document.getElementById(tabId).classList.remove('d-none');
+    element.classList.add('active');
+}
+</script>
+
+{% endblock %}

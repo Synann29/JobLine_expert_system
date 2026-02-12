@@ -1,0 +1,116 @@
+:root {
+    --primary-purple: #6c5ce7;
+    --dark-bg: #121212;
+    --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Login Styling (Image 1) */
+.login-container {
+    display: flex;
+    max-width: 900px;
+    margin: 50px auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.login-left {
+    flex: 1;
+    background-color: #fcfbff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-right {
+    flex: 1;
+    padding: 60px 40px;
+}
+
+/* Dashboard Styling (Image 2) */
+.dashboard-header {
+    background-color: var(--dark-bg);
+    min-height: 250px;
+}
+
+.search-bar {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* .job-card {
+    transition: transform 0.2s ease;
+    border: none !important;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.badge {
+    border-radius: 8px;
+    padding: 6px 12px;
+} */
+
+
+/* Modern Colorful Card Styles */
+.job-card {
+    border: none;
+    border-radius: 24px; /* Matches the rounder corners in your image */
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.job-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Color Themes */
+.bg-peach { background-color: #FFE8D6 !important; } /* Amazon style */
+.bg-mint { background-color: #E2F3ED !important; }  /* Google style */
+.bg-lavender { background-color: #F1E4FF !important; } /* Dribbble style */
+
+.card-top-info {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.card-date-badge {
+    background: #ffffff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+}
+
+.badge-outline {
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.1);
+    color: rgba(0,0,0,0.6);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.job-salary-dark {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.btn-details {
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-size: 0.85rem;
+}

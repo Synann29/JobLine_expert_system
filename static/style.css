@@ -1,0 +1,215 @@
+/* General Base Styles */
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: #f4f7fe; 
+    margin: 0; 
+}
+
+body { font-family: 'Inter', sans-serif; background-color: #f4f7fe; margin: 0; }
+.login-container { display: flex; height: 100vh; }
+
+
+
+/* Left Side Illustration */
+.login-illustration {
+    flex: 1;
+    background: #343333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+.login-illustration img { max-width: 80%; }
+
+
+
+/* Right Side Form */
+.login-box {
+    flex: 1;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+}
+.btn-primary { background-color: #7c3aed !important; border: none !important; padding: 12px; }
+.form-control { padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+
+
+
+/* Color Palette */
+.bg-dark { background-color: #121212 !important; }
+.text-primary { color: #6366f1 !important; }
+.btn-primary { 
+    background-color: #6366f1 !important; 
+    border: none !important; 
+    padding: 10px 25px; 
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+.btn-primary:hover { background-color: #4f46e5 !important; }
+
+
+
+/* Navbar & Hero */
+.navbar { background-color: #242323 !important; }
+.hero-section { 
+    background-color: #343333; 
+    color: white; 
+    padding: 60px 0; 
+    border-radius: 0 0 50px 50px; 
+}
+
+
+
+/* Search Container */
+.search-container { 
+    background: white; 
+    border-radius: 50px; 
+    padding: 10px 30px; 
+    margin-top: -35px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+
+/* Sidebar Categories */
+.category-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+}
+.category-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border: 1px solid #eef0f7;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.category-item:hover {
+    border-color: #6366f1;
+    background-color: #f8faff;
+    transform: translateX(5px);
+    color: inherit;
+}
+.category-info { display: flex; align-items: center; gap: 12px; }
+.category-icon { font-size: 1.2rem; }
+.category-name { font-weight: 500; color: #333; font-size: 0.95rem; }
+.opening-count { font-size: 0.8rem; color: #8e94a5; }
+
+
+
+/* Job Cards */
+.job-card { 
+    border: none; 
+    border-radius: 20px; 
+    transition: transform 0.2s ease, box-shadow 0.3s ease; 
+    background: #fff;
+}
+.job-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+}
+.badge-custom { 
+    background-color: #f0f2f5; 
+    color: #666; 
+    font-weight: 500; 
+    border: none; 
+}
+
+
+
+/* Contact Page Styling */
+.contact-container {
+    border-radius: 30px;
+    overflow: hidden;
+    background: white;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-form-section {
+    flex: 2;
+}
+
+.contact-info-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form-section .form-control:focus {
+    box-shadow: none;
+    background-color: #f8f9fa !important;
+}
+
+.info-card {
+    transition: background 0.3s ease;
+}
+
+.info-card:hover {
+    background: rgba(255,255,255,0.2) !important;
+}
+
+
+
+/* talent */
+.filter-sidebar {
+    border-right: 1px solid #eee;
+}
+
+.filter-nav-item {
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.filter-nav-item.active {
+    background: #eef4ff;
+    color: #0052ff;
+    font-weight: 600;
+}
+
+/* Pill Selection Styling (cite: image_99f4b6.png) */
+.filter-pill input { display: none; }
+.filter-pill span {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-pill input:checked + span {
+    background-color: #0052ff;
+    color: white;
+    border-color: #0052ff;
+}
+
+
+.scroll-jobs {
+    overflow-x: auto; /* enable horizontal scroll */
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+.scroll-jobs::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scroll-jobs::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+
+

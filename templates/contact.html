@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | Nextstacks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .contact-container { border-radius: 12px; overflow: hidden; }
+        .contact-form-section input, .contact-form-section textarea {
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .contact-form-section input:focus, .contact-form-section textarea:focus {
+            box-shadow: 0 0 8px rgba(13,42,92,0.3);
+        }
+        .contact-info-section .info-card:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .footer { background-color: #0d2a5c; color: #fff; font-size: 0.9rem; }
+        .footer a { color: #fff; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        .map-container iframe { width: 100%; height: 250px; border: 0; border-radius: 12px; }
+        .contact-form-section, .contact-info-section { padding: 2rem; }
+    </style>
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/home">JobLine</a>
+        <div class="collapse navbar-collapse justify-content-center">
+          <ul class="navbar-nav d-flex gap-4">
+            <li class="nav-item">
+              <a class="nav-link" href="/home">Find Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('find_talent') }}"
+                >Find Talent</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin">Admin Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ url_for('contact') }}">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="bi bi-bell text-white me-3"></i>
+          <span class="text-white me-3 small">{{ session['email'] }}</span>
+          <a
+            href="/logout"
+            class="btn btn-outline-light btn-sm rounded-pill px-3"
+            >Logout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+<!-- Contact Section -->
+<div class="container my-5">
+    <h2 class="text-center fw-bold mb-4" style="color: #242323;">Contact Us</h2>
+    
+    <div class="contact-container shadow-sm d-flex flex-wrap flex-md-nowrap">
+        <!-- Contact Form -->
+        <div class="contact-form-section bg-white flex-fill">
+            <h5 class="fw-bold mb-3">Send us a message</h5>
+            <p class="text-muted small mb-3">Questions, complaints, or guidance? Reach out to us.</p>
+            
+            <form action="#" method="POST">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control bg-light border-0 py-2" placeholder="First Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" class="form-control bg-light border-0 py-2" placeholder="Last Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" class="form-control bg-light border-0 py-2" placeholder="Email">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0 small">+855</span>
+                            <input type="text" class="form-control bg-light border-0 py-2" placeholder="Phone number">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control bg-light border-0" rows="3" placeholder="Your message"></textarea>
+                    </div>
+                    <div class="col-12 text-end mt-2">
+                        <button type="submit" class="btn btn-dark rounded-pill px-4 py-2">Send</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-section text-white flex-fill" style="background-color: #333;">
+            <h6 class="fw-bold mb-3">We are here to help you.</h6>
+            
+            <div class="info-card mb-2 p-2 rounded d-flex align-items-center" style="background: rgba(255,255,255,0.1);">
+                <i class="bi bi-headset me-2 fs-5"></i>
+                <div>
+                    <div class="small opacity-75">Hotline:</div>
+                    <div class="fw-bold">+855 12 345 678</div>
+                </div>
+            </div>
+
+            <div class="info-card mb-2 p-2 rounded d-flex align-items-center" style="background: #242323;">
+                <i class="bi bi-envelope me-2 fs-5"></i>
+                <div>
+                    <div class="small opacity-75">Email:</div>
+                    <div class="fw-bold">admin@jobline.com</div>
+                </div>
+            </div>
+
+            <div class="social-links mt-3">
+                <p class="small fw-bold mb-1">Connect with us</p>
+                <div class="d-flex gap-2">
+                    <i class="bi bi-facebook fs-5"></i>
+                    <i class="bi bi-instagram fs-5"></i>
+                    <i class="bi bi-twitter-x fs-5"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Map -->
+    <div class="map-container mt-4 shadow-sm">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.545400861038!2d104.90179067446076!3d11.562108491786554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109512f7c1a2f07%3A0x1a04f1f0f292e7f2!2sPhnom%20Penh%2C%20Cambodia!5e0!3m2!1sen!2skh!4v1688300000000!5m2!1sen!2skh"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer py-3 mt-4" style="background: #242323;">
+    <div class="container text-center">
+        <p class="mb-1">&copy; 2026 JobLine. All rights reserved.</p>
+        <p class="mb-0">Email: admin@jobline.com | Phone: +855 97 204 2302</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

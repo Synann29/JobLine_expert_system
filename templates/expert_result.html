@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .expert-card { border: none; border-radius: 1.5rem; overflow: hidden; background: #ffffff; }
+    .expert-sidebar {
+        background: linear-gradient(160deg, #7e848a 0%, #3b4a63 100%);
+        color: white; min-width: 300px; padding: 2.5rem;
+    }
+    .reason-box {
+        background: #fdfdfd; border: 1px solid #f0f0f0;
+        padding: 1rem; border-radius: 1rem; transition: 0.3s;
+    }
+    .reason-box:hover { border-color: #0d6efd; background: #f8fbff; }
+    .step-number {
+        width: 28px; height: 28px; background: #e7f0ff; color: #0d6efd;
+        border-radius: 50%; display: flex; align-items: center; 
+        justify-content: center; font-weight: bold; font-size: 0.8rem;
+    }
+</style>
+
+<div class="container my-5 text-start">
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark">Expert Recommendation</h2>
+        <p class="text-muted">Analysis complete. Here is your personalized career roadmap.</p>
+    </div>
+
+    {% if results|length == 0 %}
+        <div class="alert alert-light border rounded-4 p-5 text-center shadow-sm">
+            <i class="bi bi-exclamation-circle fs-1 text-warning mb-3"></i>
+            <h5 class="fw-bold">No Match Found</h5>
+            <p class="text-muted">Our engine couldn't find a perfect fit. Try broadening your talent selections.</p>
+            <a href="/find_talent" class="btn btn-primary rounded-pill px-4 mt-2">Update Facts</a>
+        </div>
+    {% else %}
+
+    {% for r in results %}
+    <div class="card expert-card shadow-lg mb-5">
+        <div class="d-md-flex">
+            <div class="expert-sidebar d-flex flex-column justify-content-between">
+                <div>
+                    <div class="badge bg-white text-primary rounded-pill px-3 py-2 mb-3 fw-bold shadow-sm">
+                        {{ r.score }}% Match Accuracy
+                    </div>
+                    <h1 class="fw-bold mb-3">{{ r.title }}</h1>
+                    <p class="opacity-75 small">Recommended path based on your natural gifts and preferred work style.</p>
+                </div>
+                <div class="pt-4 border-top border-white border-opacity-25">
+                    <button class="btn btn-light w-100 rounded-pill fw-bold text-primary shadow-sm">
+                        <i class="bi bi-download me-2"></i>Save Report
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-lg-5">
+                <div class="mb-5">
+                    <h6 class="fw-bold text-uppercase text-primary small mb-3 letter-spacing-1">Expert Reasoning</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="reason-box d-flex align-items-center">
+                                <i class="bi bi-lightbulb-fill text-warning me-3 fs-4"></i>
+                                <div>
+                                    <span class="d-block fw-bold small">Talent Alignment</span>
+                                    <span class="text-muted small">Your logic skills are a 98% match for this role.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="reason-box d-flex align-items-center">
+                                <i class="bi bi-geo-alt-fill text-danger me-3 fs-4"></i>
+                                <div>
+                                    <span class="d-block fw-bold small">Environment Fit</span>
+                                    <span class="text-muted small">Matches your preference for structured settings.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-uppercase text-primary small mb-4 letter-spacing-1">Your Action Roadmap</h6>
+                    <div class="row g-4">
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-start mb-2">
+                                <div class="step-number me-2">1</div>
+                                <h6 class="fw-bold mb-0">Learn</h6>
+                            </div>
+                            <p class="text-muted small ps-4">Get certified in Data Science or Logic Systems to back your talent.</p>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-start mb-2">
+                                <div class="step-number me-2">2</div>
+                                <h6 class="fw-bold mb-0">Build</h6>
+                            </div>
+                            <p class="text-muted small ps-4">Create a small project showcasing how you solve logical problems.</p>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="d-flex align-items-start mb-2">
+                                <div class="step-number me-2">3</div>
+                                <h6 class="fw-bold mb-0">Apply</h6>
+                            </div>
+                            <p class="text-muted small ps-4">Look for Junior roles specifically in the Tech or Finance sector.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="text-center">
+        <a href="/find_talent" class="btn btn-link text-secondary text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i> Return to Analysis Input
+        </a>
+    </div>
+</div>
+
+{% endblock %}

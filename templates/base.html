@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobLine{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .match-badge { font-size: 1rem; font-weight: 600; background: linear-gradient(90deg,#4caf50,#81c784); color:white; }
+        .talent-badge { font-size: 0.85rem; font-weight: 500; background: #f0f0f0; color: #333; margin-right: 5px; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg navbar-dark sticky-top bg-primary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/home">JobLine</a>
+        <div class="collapse navbar-collapse justify-content-center">
+          <ul class="navbar-nav d-flex gap-4">
+            <li class="nav-item">
+              <a class="nav-link" href="/home">Find Jobs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="{{ url_for('find_talent') }}"
+                >Find Talent</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/admin">Admin Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div class="d-flex align-items-center">
+          <i class="bi bi-bell text-white me-3"></i>
+          <span class="text-white me-3 small">{{ session['email'] }}</span>
+          <a
+            href="/logout"
+            class="btn btn-outline-light btn-sm rounded-pill px-3"
+            >Logout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="container my-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<h2>Admin Dashboard</h2>
+
+<h3>Users</h3>
+<table border="1">
+<tr><th>ID</th><th>Email</th><th>Role</th><th>Action</th></tr>
+{% for u in users %}
+<tr>
+<td>{{u.id}}</td>
+<td>{{u.email}}</td>
+<td>{{u.role}}</td>
+<td>
+<a href="/admin/delete_user/{{u.id}}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Add Disease</h3>
+<form method="POST" action="/admin/add_disease">
+Name: <input name="name"><br>
+Description: <input name="description"><br>
+<button>Add</button>
+</form>
+
+<hr>
+
+<h3>Diseases Knowledge Base</h3>
+{% for d in diseases %}
+<div>
+<b>{{d.name}}</b> — {{d.description}}
+<a href="/admin/delete_disease/{{d.id}}">Delete</a>
+</div>
+{% endfor %}
+
+<hr>
+
+<h3>System Usage Logs</h3>
+{% for l in logs %}
+<div>
+{{l.created_at}} — {{l.email}} — {{l.action}}
+</div>
+{% endfor %}
